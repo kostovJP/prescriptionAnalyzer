@@ -1,13 +1,6 @@
 "use client";
 
 import { useState, useRef } from "react";
-
-declare global {
-  interface Window {
-    puter: any;
-  }
-}
-
 export default function Home() {
   const [description, setDescription] = useState<string | null>(null);
   const [summary, setSummary] = useState<string | null>(null);
@@ -63,7 +56,7 @@ export default function Home() {
 
       // Generate a summary of the extracted text
       const summaryResponse = await puterSDK.ai.chat(
-        `The user is a senior citizen who is having a hard time understanding the prescription. Explain it in a very simple, short manner like a caring guardian teaching their grandchild please make it sound sweet like a human and dont use ai generated style texts and sentences . Use simple words, speak as if you're a loving family member explaining medicine to someone you care about deeply. Only provide information if the extracted text appears to be from a medical prescription. If it's not a valid prescription, respond with "This is not a valid prescription" also dont say anything outside the prescription dont even ask the user anything because youre now giving answers for a user application (dont write beginning and ending at all like for eg : Sweet and simple, here’s what your paper says, in easy words:
+        `Output should be in Hindi , The user is a senior citizen who is having a hard time understanding the prescription. Explain it in a very simple, short manner like a caring guardian teaching their grandchild please make it sound sweet like a human and dont use ai generated style texts and sentences . Use simple words, speak as if you're a loving family member explaining medicine to someone you care about deeply. Only provide information if the extracted text appears to be from a medical prescription. If it's not a valid prescription, respond with "This is not a valid prescription" also dont say anything outside the prescription dont even ask the user anything because youre now giving answers for a user application (dont write beginning and ending at all like for eg : Sweet and simple, here’s what your paper says, in easy words:
       and If anything on the list is unclear, please show this to your doctor or pharmacist so they can confirm the exact daily amounts.): ${extractedText}`
       );
 
@@ -125,16 +118,21 @@ export default function Home() {
       // Wait for the Puter SDK to be available
       const puterSDK = await waitForPuterSDK();
 
-      // Convert the summary text to speech
+      // Convert the summary text to speech using ElevenLabs
       const audio = await puterSDK.ai.txt2speech(summary, {
-        provider: "aws-polly",
-        voice: "Joanna",
-        engine: "neural",
-        language: "en-US",
+        provider: "elevenlabs",
+        model: "eleven_multilingual_v2",
+        voice: "21m00Tcm4TlvDq8ikWAM",
+        output_format: "mp3_44100_128",
       });
 
       // Play the audio
-      audio.play();
+      if (audio && typeof audio.play === "function") {
+        audio.play();
+      } else {
+        console.warn("Audio object not available or play method not found");
+        throw new Error("Unable to play audio from text-to-speech API");
+      }
     } catch (err) {
       console.error("Error converting text to speech:", err);
       setError("Failed to convert summary to speech. Please try again.");
