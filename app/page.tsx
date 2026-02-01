@@ -1,0 +1,202 @@
+"use client";
+
+import { useState, useRef } from "react";
+
+declare global {
+  interface Window {
+    puter: any;
+  }
+}
+
+export default function Home() {
+  const [description, setDescription] = useState<string | null>(null);
+  const [summary, setSummary] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleFileUpload = async (
+    event: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    setIsLoading(true);
+    setError(null);
+    setDescription(null);
+    setSummary(null);
+
+    try {
+      // Disable file input during processing
+      if (fileInputRef.current) {
+        fileInputRef.current.disabled = true;
+      }
+
+      // Function to wait for Puter SDK to be available
+      const waitForPuterSDK = (): Promise<any> => {
+        return new Promise((resolve, reject) => {
+          const timeout = setTimeout(() => {
+            reject(new Error("Puter SDK not loaded within timeout period"));
+          }, 10000); // 10 second timeout
+
+          const checkPuter = () => {
+            if (window.puter) {
+              clearTimeout(timeout);
+              resolve(window.puter);
+            } else {
+              setTimeout(checkPuter, 100); // Check every 100ms
+            }
+          };
+
+          checkPuter();
+        });
+      };
+
+      // Wait for the Puter SDK to be available
+      const puterSDK = await waitForPuterSDK();
+
+      // Extract text from image using img2txt
+      const extractedText = await puterSDK.ai.img2txt(file);
+
+      // Generate a summary of the extracted text
+      const summaryResponse = await puterSDK.ai.chat(
+        `The user is senior citizen who is having hard time to understand the prescription , make it understandble to them in concise manner: ${extractedText}`
+      );
+
+      // Extract the summary from the response
+      const extractText = (response: any) => {
+        if (!response || typeof response !== "object")
+          return "No response received.";
+        const maybe = response as { message?: { content?: any } };
+        const content = maybe.message?.content;
+        if (typeof content === "string") return content;
+        if (Array.isArray(content)) {
+          const first = content.find((part) => typeof part === "string");
+          if (typeof first === "string") return first;
+        }
+        return JSON.stringify(content ?? response, null, 2);
+      };
+
+      const summaryText = extractText(summaryResponse);
+      setDescription(extractedText);
+      setSummary(summaryText);
+    } catch (err) {
+      console.error("Error processing uploaded image:", err);
+      setError("Failed to process uploaded image. Please try again.");
+    } finally {
+      setIsLoading(false);
+      if (fileInputRef.current) {
+        fileInputRef.current.disabled = false;
+        fileInputRef.current.value = ""; // Reset input
+      }
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-12 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-4xl mx-auto">
+        <div className="text-center mb-12">
+          <h1 className="text-4xl font-bold text-gray-900 mb-4">
+            Image to Text & Summary
+          </h1>
+          <p className="text-lg text-gray-700 max-w-2xl mx-auto">
+            Upload an image to extract text and get AI-generated insights
+          </p>
+        </div>
+
+        <div className="bg-white rounded-xl shadow-lg p-6 mb-8">
+          <div className="flex flex-col items-center">
+            <div className="w-full max-w-md mb-4">
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Upload an image to extract text
+              </label>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                onChange={handleFileUpload}
+                disabled={isLoading}
+                className="block w-full text-sm text-gray-500
+                  file:mr-4 file:py-2 file:px-4
+                  file:rounded-md file:border-0
+                  file:text-sm file:font-semibold
+                  file:bg-blue-600 file:text-white
+                  hover:file:bg-blue-700
+                  disabled:opacity-50"
+              />
+            </div>
+
+            {isLoading && (
+              <div className="flex items-center justify-center mt-4">
+                <svg
+                  className="animate-spin -ml-1 mr-3 h-5 w-5 text-blue-600"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <circle
+                    className="opacity-25"
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="currentColor"
+                    strokeWidth="4"
+                  ></circle>
+                  <path
+                    className="opacity-75"
+                    fill="currentColor"
+                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                  ></path>
+                </svg>
+                Processing image...
+              </div>
+            )}
+
+            {error && (
+              <div className="mt-4 p-4 bg-red-50 text-red-700 rounded-lg max-w-md">
+                {error}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Display extracted text */}
+        {description && (
+          <div className="bg-white rounded-xl shadow-lg p-6 mb-8">
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">
+              Extracted Text
+            </h2>
+            <div className="prose prose-blue max-w-none">
+              <div className="whitespace-pre-wrap text-gray-700 bg-gray-50 p-4 rounded-lg">
+                {description}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Display summary */}
+        {summary && (
+          <div className="bg-white rounded-xl shadow-lg p-6 mb-8">
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">Summary</h2>
+            <div className="prose prose-blue max-w-none">
+              <div className="whitespace-pre-wrap text-gray-700">{summary}</div>
+            </div>
+          </div>
+        )}
+
+        <div className="bg-blue-50 rounded-xl p-6 border border-blue-100">
+          <h3 className="text-lg font-semibold text-blue-900 mb-2">
+            How it works:
+          </h3>
+          <ol className="list-decimal list-inside space-y-1 text-blue-800">
+            <li>Select an image file from your device</li>
+            <li>Click the file input area or drag and drop an image</li>
+            <li>Wait for the AI to extract text and generate a summary</li>
+            <li>Review the extracted text and summary</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  );
+}
