@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LanguageSelector } from "@/components/LanguageSelector";
 
 export default function Home() {
@@ -8,11 +8,47 @@ export default function Home() {
   const [summary, setSummary] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [isSending, setIsSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [language, setLanguage] = useState<string>("Hindi");
+  const [chatId, setChatId] = useState<string>("");
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const speechButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const saved = window.localStorage.getItem("demo_chat_id");
+    if (saved) setChatId(saved);
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    window.localStorage.setItem("demo_chat_id", chatId);
+  }, [chatId]);
+
+  const sendSummaryIfNeeded = async (text: string) => {
+    if (!chatId.trim()) return;
+
+    try {
+      setIsSending(true);
+      const response = await fetch("/api/telegram", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chatId: chatId.trim(), text }),
+      });
+
+      if (!response.ok) {
+        const message = await response.text();
+        throw new Error(message || "Failed to send summary");
+      }
+    } catch (err) {
+      console.error("Error sending summary:", err);
+      setError("Summary generated, but Telegram send failed. Please try again.");
+    } finally {
+      setIsSending(false);
+    }
+  };
 
   const handleFileUpload = async (
     event: React.ChangeEvent<HTMLInputElement>
@@ -80,6 +116,7 @@ export default function Home() {
       const summaryText = extractText(summaryResponse);
       setDescription(extractedText);
       setSummary(summaryText);
+      await sendSummaryIfNeeded(summaryText);
     } catch (err) {
       console.error("Error processing uploaded image:", err);
       setError("Failed to process uploaded image. Please try again.");
@@ -157,6 +194,23 @@ export default function Home() {
           <div className="flex justify-center mb-8">
             <LanguageSelector onLanguageChange={(lang) => setLanguage(lang)} />
           </div>
+          <div className="flex justify-center mb-6">
+            <div className="w-full max-w-sm text-left">
+              <label className="block text-sm font-medium text-gray-600 mb-2">
+                Telegram chat ID (optional)
+              </label>
+              <input
+                type="text"
+                value={chatId}
+                onChange={(e) => setChatId(e.target.value)}
+                placeholder="e.g. 123456789"
+                className="block w-full rounded-md border border-neutral-300 px-3 py-2 text-sm text-gray-700 focus:border-black focus:outline-none"
+              />
+              <p className="mt-2 text-xs text-neutral-500">
+                If provided, the summary is sent automatically after generation.
+              </p>
+            </div>
+          </div>
         </div>
 
         <div className="bg-white border border-dashed border-neutral-300 p-6 mb-8  ">
@@ -204,6 +258,11 @@ export default function Home() {
                   ></path>
                 </svg>
                 Processing image...
+              </div>
+            )}
+            {isSending && (
+              <div className="flex items-center justify-center mt-4 text-sm text-neutral-500">
+                Sending summary to Telegram...
               </div>
             )}
 
