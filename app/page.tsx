@@ -1,12 +1,15 @@
 "use client";
 
 import { useState, useRef } from "react";
+import { LanguageSelector } from "@/components/LanguageSelector";
+
 export default function Home() {
   const [description, setDescription] = useState<string | null>(null);
   const [summary, setSummary] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [language, setLanguage] = useState<string>("Hindi");
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const speechButtonRef = useRef<HTMLButtonElement>(null);
@@ -56,7 +59,7 @@ export default function Home() {
 
       // Generate a summary of the extracted text
       const summaryResponse = await puterSDK.ai.chat(
-        `Output should be in Hindi , The user is a senior citizen who is having a hard time understanding the prescription. Explain it in a very simple, short manner like a caring guardian teaching their grandchild please make it sound sweet like a human and dont use ai generated style texts and sentences . Use simple words, speak as if you're a loving family member explaining medicine to someone you care about deeply. Only provide information if the extracted text appears to be from a medical prescription. If it's not a valid prescription, respond with "This is not a valid prescription" also dont say anything outside the prescription dont even ask the user anything because youre now giving answers for a user application (dont write beginning and ending at all like for eg : Sweet and simple, here’s what your paper says, in easy words:
+        `Output should be in ${language}, The user is a senior citizen who is having a hard time understanding the prescription. Explain it in a very simple, short manner like a caring guardian teaching their grandchild please make it sound sweet like a human and dont use ai generated style texts and sentences . Use simple words, speak as if you're a loving family member explaining medicine to someone you care about deeply. Only provide information if the extracted text appears to be from a medical prescription. If it's not a valid prescription, respond with "This is not a valid prescription" also dont say anything outside the prescription dont even ask the user anything because youre now giving answers for a user application (dont write beginning and ending at all like for eg : Sweet and simple, here’s what your paper says, in easy words:
       and If anything on the list is unclear, please show this to your doctor or pharmacist so they can confirm the exact daily amounts.): ${extractedText}`
       );
 
@@ -145,18 +148,21 @@ export default function Home() {
     <div className="min-h-screen bg-white py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">
+          <h1 className="text-4xl font-bold text-gray-600 mb-4">
             Prescription Analyzer
           </h1>
-          <p className="text-lg text-gray-700 max-w-2xl mx-auto">
+          <p className="text-lg text-neutral-500 max-w-2xl mx-auto antialiased mb-6">
             Upload your medical prescription image and let it handle the rest.
           </p>
+          <div className="flex justify-center mb-8">
+            <LanguageSelector onLanguageChange={(lang) => setLanguage(lang)} />
+          </div>
         </div>
 
         <div className="bg-white border border-dashed border-neutral-300 p-6 mb-8  ">
           <div className="flex flex-col items-center">
             <div className="w-fit max-w-md mb-4 align-center ml-15">
-              <label className="block text-sm font-medium text-gray-700 mb-3 ">
+              <label className="block text-sm font-medium text-gray-600 mb-3 ">
                 Upload an image to extract text
               </label>
               <input
