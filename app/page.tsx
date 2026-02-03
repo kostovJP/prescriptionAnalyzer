@@ -155,7 +155,7 @@ export default function Home() {
 
         <div className="bg-white border border-dashed border-neutral-300 p-6 mb-8  ">
           <div className="flex flex-col items-center">
-            <div className="w-fit max-w-md mb-4 align-center ml-20">
+            <div className="w-fit max-w-md mb-4 align-center ml-15">
               <label className="block text-sm font-medium text-gray-700 mb-3 ">
                 Upload an image to extract text
               </label>
