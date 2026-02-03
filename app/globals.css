@@ -29,7 +29,7 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   margin: 0;
   min-height: 100vh;
 }
@@ -46,20 +46,20 @@ a:hover {
 
 button {
   border-radius: 8px;
-  border: 1px solid transparent;
+  border: 1px solid #d1d5db; /* neutral-300 */
   padding: 0.6em 1.2em;
   font-size: 1em;
   font-weight: 600;
   font-family: inherit;
-  background-color: #1a1a1a;
-  color: #f9f9f9;
+  background-color: #000000;
+  color: #ffffff;
   cursor: pointer;
-  transition: border-color 0.25s, transform 0.05s ease;
+  transition: none; /* Remove hover effect */
 }
 
 button:hover {
-  border-color: #646cff;
-  transform: translateY(-1px);
+  border-color: #d1d5db; /* neutral-300 */
+  transform: none; /* Remove hover effect */
 }
 
 button:focus,
@@ -114,19 +114,19 @@ button:focus-visible {
   flex-direction: column;
   align-items: flex-start;
   gap: 0.35rem;
-  border: 1px solid var(--panel-border);
-  background: var(--panel-bg);
+  border: 1px solid #d1d5db; /* neutral-300 */
+  background: #ffffff;
   border-radius: 12px;
   padding: 0.85rem 1rem;
   text-align: left;
   color: inherit;
   cursor: pointer;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
+  transition: none; /* Remove hover effect */
 }
 
 .tab:hover {
-  border-color: #646cff;
-  transform: translateY(-1px);
+  border-color: #d1d5db; /* neutral-300 */
+  transform: none; /* Remove hover effect */
 }
 
 .tab.active {
@@ -150,11 +150,11 @@ button:focus-visible {
 }
 
 .tab-panel {
-  background: var(--panel-bg);
-  border: 1px solid var(--panel-border);
+  background: #ffffff;
+  border: 1px solid #d1d5db; /* neutral-300 */
   border-radius: 14px;
   padding: 1.25rem;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  box-shadow: none; /* Remove shadow */
 }
 
 .card {
@@ -198,8 +198,8 @@ button:focus-visible {
 
 .callout {
   width: 100%;
-  background: var(--callout-bg);
-  border: 1px solid var(--callout-border);
+  background: #ffffff;
+  border: 1px solid #d1d5db; /* neutral-300 */
   border-radius: 10px;
   padding: 0.75rem 0.9rem;
 }
@@ -233,8 +233,8 @@ pre {
 .chat-box textarea {
   width: 100%;
   border-radius: 10px;
-  border: 1px solid var(--panel-border);
-  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid #d1d5db; /* neutral-300 */
+  background: #ffffff;
   color: inherit;
   padding: 0.75rem;
   font-size: 1rem;
@@ -261,42 +261,92 @@ pre {
 }
 
 .chat-bubble {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--panel-border);
+  background: #ffffff;
+  border: 1px solid #d1d5db; /* neutral-300 */
   border-radius: 10px;
   padding: 0.65rem 0.75rem;
   line-height: 1.4;
 }
 
 .chat-bubble.alt {
-  background: var(--callout-bg);
-  border-color: var(--callout-border);
+  background: #ffffff;
+  border-color: #d1d5db; /* neutral-300 */
 }
 
 @media (prefers-color-scheme: light) {
   :root {
-    --panel-bg: #f7f9ff;
-    --panel-border: #e2e8f0;
-    --callout-bg: #eef2ff;
-    --callout-border: #c7d2fe;
+    --panel-bg: #ffffff;
+    --panel-border: #d1d5db;
+    --callout-bg: #ffffff;
+    --callout-border: #d1d5db;
   }
 
   button {
-    background-color: #f9f9f9;
-    color: #111827;
+    background-color: #000000;
+    color: #ffffff;
+    border-color: #d1d5db;
   }
 
   .hero-subtitle,
   .tab-desc,
   .status {
-    color: #4b5563;
+    color: #000000;
   }
 
   pre {
-    background: #e5e7eb;
+    background: #ffffff;
+    border: 1px solid #d1d5db;
   }
 
   .tab-panel {
-    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    box-shadow: none;
   }
+}
+
+/* Additional rules to ensure all elements follow the new design */
+.card {
+  background: #ffffff;
+  border: 1px solid #d1d5db; /* neutral-300 */
+  box-shadow: none;
+}
+
+.shadow,
+.shadow-sm,
+.shadow-md,
+.shadow-lg,
+.shadow-xl,
+.shadow-2xl,
+.shadow-inner {
+  box-shadow: none !important;
+}
+
+/* Ensure all backgrounds are white */
+.bg-gray-100,
+.bg-blue-50,
+.bg-gradient-to-br {
+  background: #ffffff !important;
+}
+
+/* Remove hover effects for other elements */
+.hover\:shadow:hover {
+  box-shadow: none !important;
+}
+
+.hover\:bg-blue-600:hover,
+.hover\:bg-blue-700:hover,
+.hover\:bg-green-700:hover {
+  background-color: initial !important;
+  border-color: #d1d5db !important;
+}
+
+/* Apply consistent border */
+.border {
+  border-color: #d1d5db !important;
+}
+
+/* Ensure text remains readable */
+.text-gray-700,
+.text-blue-900,
+.text-blue-800 {
+  color: #000000 !important;
 }

@@ -142,21 +142,21 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-white py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-12">
           <h1 className="text-4xl font-bold text-gray-900 mb-4">
-            Image to Text & Summary
+            Prescription Analyzer
           </h1>
           <p className="text-lg text-gray-700 max-w-2xl mx-auto">
-            Upload an image to extract text and get AI-generated insights
+            Upload your medical prescription image and let it handle the rest.
           </p>
         </div>
 
-        <div className="bg-white rounded-xl shadow-lg p-6 mb-8">
+        <div className="bg-white border border-dashed border-neutral-300 p-6 mb-8  ">
           <div className="flex flex-col items-center">
-            <div className="w-full max-w-md mb-4">
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+            <div className="w-fit max-w-md mb-4 align-center ml-20">
+              <label className="block text-sm font-medium text-gray-700 mb-3 ">
                 Upload an image to extract text
               </label>
               <input
@@ -202,7 +202,7 @@ export default function Home() {
             )}
 
             {error && (
-              <div className="mt-4 p-4 bg-red-50 text-red-700 rounded-lg max-w-md">
+              <div className="mt-4 p-4 bg-red-50 text-red-700 rounded-none max-w-md">
                 {error}
               </div>
             )}
@@ -211,7 +211,7 @@ export default function Home() {
 
         {/* Display summary */}
         {summary && (
-          <div className="bg-white rounded-xl shadow-lg p-6 mb-8">
+          <div className="bg-white rounded-none border border-dashed border-neutral-300 p-6 mb-8">
             <div className="flex justify-between items-center mb-4">
               <h2 className="text-2xl font-bold text-gray-900">Summary</h2>
               <button
@@ -221,7 +221,7 @@ export default function Home() {
                 className={`px-4 py-2 rounded-lg font-medium ${
                   isSpeaking
                     ? "bg-gray-300 text-gray-500 cursor-not-allowed"
-                    : "bg-green-600 text-white hover:bg-green-700"
+                    : "bg-black text-white"
                 }`}
               >
                 {isSpeaking ? (
@@ -272,19 +272,6 @@ export default function Home() {
             </div>
           </div>
         )}
-
-        <div className="bg-blue-50 rounded-xl p-6 border border-blue-100">
-          <h3 className="text-lg font-semibold text-blue-900 mb-2">
-            How it works:
-          </h3>
-          <ol className="list-decimal list-inside space-y-1 text-blue-800">
-            <li>Select an image file from your device</li>
-            <li>Click the file input area or drag and drop an image</li>
-            <li>Wait for the AI to extract text and generate a summary</li>
-            <li>Review the extracted text and summary</li>
-            <li>Click "Speak Summary" to hear the summary read aloud</li>
-          </ol>
-        </div>
       </div>
     </div>
   );
