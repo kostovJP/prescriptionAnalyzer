@@ -204,7 +204,7 @@ export default function Home() {
                 value={chatId}
                 onChange={(e) => setChatId(e.target.value)}
                 placeholder="e.g. 123456789"
-                className="block w-full rounded-md border border-neutral-300 px-3 py-2 text-sm text-gray-700 focus:border-black focus:outline-none"
+                className="block w-full border border-neutral-300 px-3 py-2 text-sm text-gray-700 focus:border-black focus:outline-none"
               />
               <p className="mt-2 text-xs text-neutral-500">
                 If provided, the summary is sent automatically after generation.
