@@ -32,6 +32,11 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         {children}
+        <a href="/dashboard">
+          <button className="fixed bottom-4 border bg-black text-neutral-50 right-4 p-3 rounded-4xl shadow-lg  transition-colors z-20">
+            Dashboard
+          </button>
+        </a>
       </body>
     </html>
   );

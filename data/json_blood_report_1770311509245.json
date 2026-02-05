@@ -1,0 +1,30 @@
+{
+  "patientSummary": "Your blood test shows mild anemia with a slightly low hemoglobin (12.5 g/dL) but otherwise normal blood counts. The red blood cells and platelets are normal, and the white blood cells are in the normal range. The hematocrit is higher than typical, which can happen with dehydration or other simple factors. Overall, there are no signs of infection or abnormal white cell counts beyond the mild anemia.",
+  "keyFindings": [
+    "Hemoglobin (Hb) 12.5 g/dL – mildly low for an adult man",
+    "Red blood cell count (RBC) 5.2 million/µL – normal",
+    "Hematocrit (PCV) 57.5% – higher than typical",
+    "MCV 87.75 fL – normal",
+    "MCH 27.2 pg – normal",
+    "MCHC 32.8 g/dL – normal",
+    "RDW 13.6% – normal",
+    "White blood cell count (WBC) 9000/µL – normal",
+    "Differential: Neutrophils 60%, Lymphocytes 31%, Eosinophils 1%, Monocytes 7%, Basophils 1% – within normal ranges",
+    "Absolute counts: Neutrophils 6000/µL, Lymphocytes 3100/µL, Eosinophils 100/µL, Monocytes 700/µL, Basophils 100/µL – within normal ranges",
+    "Platelet count 320,000/µL – normal"
+  ],
+  "healthRecommendations": [
+    "No immediate treatment is needed for the mild anemia.",
+    "Ensure adequate hydration, as dehydration can affect hematocrit levels.",
+    "Monitor for symptoms such as fatigue, shortness of breath, dizziness, or pale skin; seek medical advice if these occur.",
+    "Discuss follow-up testing with your doctor to recheck hemoglobin and hematocrit levels.",
+    "If anemia persists, your clinician may explore possible causes (dietary iron, vitamin deficiencies, bleeding, or other conditions)."
+  ],
+  "followUpTests": [
+    "Repeat complete blood count (CBC) to reassess hemoglobin and hematocrit in 4–8 weeks.",
+    "If anemia persists, consider iron studies (serum iron, ferritin, TIBC), and vitamins B12 and folate, as guided by your clinician."
+  ],
+  "urgentConcerns": [
+    "none"
+  ]
+}
