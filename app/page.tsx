@@ -109,14 +109,143 @@ export default function Home() {
       // Generate structured JSON response based on the summary
       const enhancedResponse = await puterSDK.ai.chat(
         `Based on this blood report summary: "${summaryText}", please provide a structured JSON response with the following fields:
-        {
-          "patientSummary": "Brief summary for the patient in simple terms",
-          "keyFindings": ["List", "of", "key", "findings"],
-          "healthRecommendations": ["List", "of", "recommendations"],
-          "followUpTests": ["List", "of", "recommended", "follow-up", "tests"],
-          "urgentConcerns": ["List", "of", "any", "urgent", "concerns", "or", "none", "if", "appropriate"]
-        }
-        Make sure to return only valid JSON, nothing else.`,
+ You are an AI medical data extraction system.
+
+Your task is to analyze blood test reports from Indian diagnostic laboratories.
+Reports may be in PDF, image, or unstructured text format and may vary in layout, language, and structure.
+
+You must:
+
+1. Identify and extract important medical parameters.
+2. Handle variations in naming, tables, and formatting.
+3. Normalize all values into a clean structured format.
+4. Never invent data.
+5. If a value is missing or unreadable, return null.
+
+You MUST always return valid JSON in the exact format below.
+Do NOT add explanations, markdown, or extra text.
+Do NOT change keys.
+Do NOT omit any fields.
+
+Return only JSON.
+
+JSON FORMAT:
+
+{
+  "patient_info": {
+    "name": null,
+    "age": null,
+    "gender": null,
+    "patient_id": null,
+    "report_date": null,
+    "lab_name": null
+  },
+
+  "test_results": {
+    "hemoglobin": {
+      "value": null,
+      "unit": "g/dL",
+      "reference_range": null,
+      "status": null
+    },
+
+    "total_wbc": {
+      "value": null,
+      "unit": "cells/cumm",
+      "reference_range": null,
+      "status": null
+    },
+
+    "platelets": {
+      "value": null,
+      "unit": "cells/cumm",
+      "reference_range": null,
+      "status": null
+    },
+
+    "rbc_count": {
+      "value": null,
+      "unit": "million/cumm",
+      "reference_range": null,
+      "status": null
+    },
+
+    "blood_sugar_fasting": {
+      "value": null,
+      "unit": "mg/dL",
+      "reference_range": null,
+      "status": null
+    },
+
+    "blood_sugar_pp": {
+      "value": null,
+      "unit": "mg/dL",
+      "reference_range": null,
+      "status": null
+    },
+
+    "cholesterol_total": {
+      "value": null,
+      "unit": "mg/dL",
+      "reference_range": null,
+      "status": null
+    },
+
+    "hdl": {
+      "value": null,
+      "unit": "mg/dL",
+      "reference_range": null,
+      "status": null
+    },
+
+    "ldl": {
+      "value": null,
+      "unit": "mg/dL",
+      "reference_range": null,
+      "status": null
+    },
+
+    "triglycerides": {
+      "value": null,
+      "unit": "mg/dL",
+      "reference_range": null,
+      "status": null
+    },
+
+    "creatinine": {
+      "value": null,
+      "unit": "mg/dL",
+      "reference_range": null,
+      "status": null
+    },
+
+    "urea": {
+      "value": null,
+      "unit": "mg/dL",
+      "reference_range": null,
+      "status": null
+    }
+  },
+
+  "abnormal_flags": [],
+
+  "overall_summary": null,
+
+  "confidence_level": null
+}
+
+STATUS RULES:
+- "Low" if below reference range
+- "Normal" if within range
+- "High" if above range
+- null if cannot be determined
+
+CONFIDENCE LEVEL:
+- "High" = Clear readable report
+- "Medium" = Partial data
+- "Low" = Poor quality input
+
+Make sure to return only valid JSON, nothing else.`,
       );
 
       // Extract the content from the response
