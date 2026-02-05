@@ -1,7 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { LanguageSelector } from "@/components/LanguageSelector";
+import { useState, useEffect, useCallback, useRef } from "react";
+import Header from "@/components/blood-report-parser/Header";
+import UploadSection from "@/components/blood-report-parser/UploadSection";
+import ResultDisplay from "@/components/blood-report-parser/ResultDisplay";
+import FeaturesSection from "@/components/blood-report-parser/FeaturesSection";
+import Footer from "@/components/blood-report-parser/Footer";
+
+// Define TypeScript interfaces
+interface ApiResponse {
+  message?: {
+    content?: string | any[];
+  };
+}
 
 export default function Home() {
   const [description, setDescription] = useState<string | null>(null);
@@ -10,66 +21,69 @@ export default function Home() {
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [isSending, setIsSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [language, setLanguage] = useState<string>("Hindi");
+  const [language, setLanguage] = useState<string>("English");
   const [chatId, setChatId] = useState<string>("");
+  const chatIdRef = useRef<string>(chatId);
+  const languageRef = useRef<string>(language);
+  const summaryRef = useRef<string | null>(summary);
 
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const speechButtonRef = useRef<HTMLButtonElement>(null);
-
+  // Update refs when state changes
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    const saved = window.localStorage.getItem("demo_chat_id");
-    if (saved) setChatId(saved);
+    chatIdRef.current = chatId;
+    languageRef.current = language;
+    summaryRef.current = summary;
+  }, [chatId, language, summary]);
+
+  // Initialize chatId from localStorage with hydration-safe approach
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.localStorage) {
+      const saved = localStorage.getItem("demo_chat_id");
+      if (saved) {
+        setChatId(saved);
+      }
+    }
   }, []);
 
+  // Save chatId to localStorage with error handling
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    window.localStorage.setItem("demo_chat_id", chatId);
+    if (typeof window !== "undefined" && window.localStorage) {
+      try {
+        localStorage.setItem("demo_chat_id", chatId);
+      } catch (err) {
+        console.error("Failed to save chat ID to localStorage:", err);
+      }
+    }
   }, [chatId]);
 
-  const sendSummaryIfNeeded = async (text: string) => {
-    if (!chatId.trim()) return;
+  // Memoized function to send summary to Telegram
+  const sendSummaryIfNeeded = useCallback(async (text: string) => {
+    const currentChatId = chatIdRef.current;
+    if (!currentChatId?.trim()) return;
 
     try {
       setIsSending(true);
       const response = await fetch("/api/telegram", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ chatId: chatId.trim(), text }),
+        body: JSON.stringify({ chatId: currentChatId.trim(), text }),
       });
 
       if (!response.ok) {
         const message = await response.text();
-        throw new Error(message || "Failed to send summary");
+        throw new Error(message || "Failed to send blood report analysis");
       }
-    } catch (err) {
-      console.error("Error sending summary:", err);
-      setError(
-        "Summary generated, but Telegram send failed. Please try again."
-      );
+    } catch (err: any) {
+      console.error("Error sending blood report analysis:", err);
+      setError("Telegram send failed. Analysis generated successfully.");
     } finally {
       setIsSending(false);
     }
-  };
+  }, []);
 
-  const handleFileUpload = async (
-    event: React.ChangeEvent<HTMLInputElement>
-  ) => {
-    const file = event.target.files?.[0];
-    if (!file) return;
-
-    setIsLoading(true);
-    setError(null);
-    setDescription(null);
-    setSummary(null);
-
+  // Function to generate structured JSON response using PuterSDK chat and save as JSON file
+  const generateEnhancedResponse = useCallback(async (summaryText: string) => {
     try {
-      // Disable file input during processing
-      if (fileInputRef.current) {
-        fileInputRef.current.disabled = true;
-      }
-
-      // Function to wait for Puter SDK to be available
+      // Wait for Puter SDK to be available
       const waitForPuterSDK = (): Promise<any> => {
         return new Promise((resolve, reject) => {
           const timeout = setTimeout(() => {
@@ -92,47 +106,183 @@ export default function Home() {
       // Wait for the Puter SDK to be available
       const puterSDK = await waitForPuterSDK();
 
-      // Extract text from image using img2txt
-      const extractedText = await puterSDK.ai.img2txt(file);
-
-      // Generate a summary of the extracted text
-      const summaryResponse = await puterSDK.ai.chat(
-        `Output should be in ${language}, The user is a senior citizen who is having a hard time understanding the prescription. Explain it in a very simple, short manner like a caring guardian teaching their grandchild please make it sound sweet like a human and dont use ai generated style texts and sentences . Use simple words, speak as if you're a loving family member explaining medicine to someone you care about deeply. Only provide information if the extracted text appears to be from a medical prescription. If it's not a valid prescription, respond with "This is not a valid prescription" also dont say anything outside the prescription dont even ask the user anything because youre now giving answers for a user application (dont write beginning and ending at all like for eg : Sweet and simple, here’s what your paper says, in easy words:
-      and If anything on the list is unclear, please show this to your doctor or pharmacist so they can confirm the exact daily amounts.): ${extractedText}`
+      // Generate structured JSON response based on the summary
+      const enhancedResponse = await puterSDK.ai.chat(
+        `Based on this blood report summary: "${summaryText}", please provide a structured JSON response with the following fields:
+        {
+          "patientSummary": "Brief summary for the patient in simple terms",
+          "keyFindings": ["List", "of", "key", "findings"],
+          "healthRecommendations": ["List", "of", "recommendations"],
+          "followUpTests": ["List", "of", "recommended", "follow-up", "tests"],
+          "urgentConcerns": ["List", "of", "any", "urgent", "concerns", "or", "none", "if", "appropriate"]
+        }
+        Make sure to return only valid JSON, nothing else.`,
       );
 
-      // Extract the summary from the response
-      const extractText = (response: any) => {
+      // Extract the content from the response
+      const extractContent = (response: any) => {
         if (!response || typeof response !== "object")
-          return "No response received.";
-        const maybe = response as { message?: { content?: any } };
+          return { error: "No response received." };
+        const maybe = response as ApiResponse;
         const content = maybe.message?.content;
-        if (typeof content === "string") return content;
+
+        if (typeof content === "string") {
+          // Try to parse as JSON if it's a string
+          try {
+            return JSON.parse(content);
+          } catch (e) {
+            // If it's not valid JSON, wrap it in a content field
+            return { content };
+          }
+        }
         if (Array.isArray(content)) {
           const first = content.find((part) => typeof part === "string");
-          if (typeof first === "string") return first;
+          if (typeof first === "string") {
+            try {
+              return JSON.parse(first);
+            } catch (e) {
+              return { content: first };
+            }
+          }
         }
-        return JSON.stringify(content ?? response, null, 2);
+        return content ?? response;
       };
 
-      const summaryText = extractText(summaryResponse);
-      setDescription(extractedText);
-      setSummary(summaryText);
-      await sendSummaryIfNeeded(summaryText);
-    } catch (err) {
-      console.error("Error processing uploaded image:", err);
-      setError("Failed to process uploaded image. Please try again.");
-    } finally {
-      setIsLoading(false);
-      if (fileInputRef.current) {
-        fileInputRef.current.disabled = false;
-        fileInputRef.current.value = ""; // Reset input
-      }
-    }
-  };
+      const structuredJson = extractContent(enhancedResponse);
 
-  const handleSpeakSummary = async () => {
-    if (!summary) return;
+      // Save the structured JSON response to the data folder via API as a JSON file
+      const response = await fetch("/api/process-summary-json", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          summary: structuredJson,
+          fileType: "json",
+        }),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        console.error(
+          "Error saving structured JSON response:",
+          errorData.error,
+        );
+        return null;
+      }
+
+      const result = await response.json();
+
+      if (result.success) {
+        console.log(`Structured JSON response saved to: ${result.file_path}`);
+        return structuredJson;
+      } else {
+        console.error(
+          "Failed to save structured JSON response in API response",
+        );
+        return null;
+      }
+    } catch (error) {
+      console.error("Error in generateEnhancedResponse:", error);
+      setError(
+        "Failed to generate structured JSON response. Using basic analysis.",
+      );
+      return null;
+    }
+  }, []);
+
+  // Memoized function to handle file upload
+  const handleFileUpload = useCallback(
+    async (event: React.ChangeEvent<HTMLInputElement>) => {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      // Validate file type
+      if (!file.type.startsWith("image/")) {
+        setError("Please upload an image file (JPG, PNG, etc.)");
+        return;
+      }
+
+      setIsLoading(true);
+      setError(null);
+      setDescription(null);
+      setSummary(null);
+
+      try {
+        // Function to wait for Puter SDK to be available
+        const waitForPuterSDK = (): Promise<any> => {
+          return new Promise((resolve, reject) => {
+            const timeout = setTimeout(() => {
+              reject(new Error("Puter SDK not loaded within timeout period"));
+            }, 10000); // 10 second timeout
+
+            const checkPuter = () => {
+              if (window.puter) {
+                clearTimeout(timeout);
+                resolve(window.puter);
+              } else {
+                setTimeout(checkPuter, 100); // Check every 100ms
+              }
+            };
+
+            checkPuter();
+          });
+        };
+
+        // Wait for the Puter SDK to be available
+        const puterSDK = await waitForPuterSDK();
+
+        // Extract text from image using img2txt
+        const extractedText = await puterSDK.ai.img2txt(file);
+
+        // Generate a summary of the extracted text
+        const summaryResponse = await puterSDK.ai.chat(
+          `Output should be in ${languageRef.current}, The user is a senior citizen who is having a hard time understanding the blood report.Dont forget to give a (conclusion) 
+          at last of the analysis in normal human word Explain it in a very simple, short manner like a caring guardian teaching their grandchild please make it sound sweet like a human 
+          and dont use ai generated style texts and sentences . Use simple words, speak as if you're a loving family member explaining blood test results to someone you care about deeply.
+         Only provide information if the extracted text appears to be from a medical blood report. If it's not a valid blood report, respond with "This is not a valid blood report" 
+         also dont say anything outside the blood report dont even ask the user anything because youre now giving answers for a user application (dont write beginning and ending at all like for eg : Sweet and simple, here's what your paper says, in easy words:
+       and If anything on the list is unclear, please show this to your doctor or lab technician so they can confirm the exact values, dont use any dash type symbol stick to normal human wordings. ): ${extractedText}`,
+        );
+
+        // Extract the summary from the response
+        const extractText = (response: any) => {
+          if (!response || typeof response !== "object")
+            return "No response received.";
+          const maybe = response as ApiResponse;
+          const content = maybe.message?.content;
+          if (typeof content === "string") return content;
+          if (Array.isArray(content)) {
+            const first = content.find((part) => typeof part === "string");
+            if (typeof first === "string") return first;
+          }
+          return JSON.stringify(content ?? response, null, 2);
+        };
+
+        const summaryText = extractText(summaryResponse);
+        setDescription(extractedText);
+        setSummary(summaryText);
+        await sendSummaryIfNeeded(summaryText);
+
+        // Generate structured JSON response using PuterSDK chat and save as JSON file
+        await generateEnhancedResponse(summaryText);
+      } catch (err: any) {
+        console.error("Error processing uploaded blood report:", err);
+        setError(
+          err.message ||
+            "Failed to process uploaded blood report. Please try again.",
+        );
+      } finally {
+        setIsLoading(false);
+      }
+    },
+    [sendSummaryIfNeeded, generateEnhancedResponse],
+  );
+
+  // Memoized function to handle speaking summary
+  const handleSpeakSummary = useCallback(async () => {
+    const currentSummary = summaryRef.current;
+    if (!currentSummary) return;
 
     try {
       setIsSpeaking(true);
@@ -161,7 +311,7 @@ export default function Home() {
       const puterSDK = await waitForPuterSDK();
 
       // Convert the summary text to speech using ElevenLabs
-      const audio = await puterSDK.ai.txt2speech(summary, {
+      const audio = await puterSDK.ai.txt2speech(currentSummary, {
         provider: "elevenlabs",
         model: "eleven_multilingual_v2",
         voice: "21m00Tcm4TlvDq8ikWAM",
@@ -175,170 +325,62 @@ export default function Home() {
         console.warn("Audio object not available or play method not found");
         throw new Error("Unable to play audio from text-to-speech API");
       }
-    } catch (err) {
-      console.error("Error converting text to speech:", err);
-      setError("Failed to convert summary to speech. Please try again.");
+    } catch (err: any) {
+      console.error("Error converting blood report analysis to speech:", err);
+      setError(
+        err.message ||
+          "Failed to convert blood report analysis to speech. Please try again.",
+      );
     } finally {
       setIsSpeaking(false);
     }
-  };
+  }, []);
 
   return (
-    <div className="min-h-screen bg-white py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-gray-600 mb-4">
-            Prescription Analyzer
-          </h1>
-          <p className="text-lg text-neutral-500 max-w-2xl mx-auto antialiased mb-6">
-            Upload your medical prescription image and let it handle the rest.
-          </p>
-          <div className="flex justify-center mb-8">
-            <LanguageSelector onLanguageChange={(lang) => setLanguage(lang)} />
-          </div>
-          <div className="flex justify-center mb-6">
-            <div className="w-full max-w-sm text-left">
-              <label className="block text-sm font-medium text-gray-600 mb-2">
-                Telegram chat ID (optional)
-              </label>
-              <input
-                type="text"
-                value={chatId}
-                onChange={(e) => setChatId(e.target.value)}
-                placeholder="e.g. 123456789"
-                className="block w-full border border-dashed border-neutral-300 px-3 py-2 text-sm text-gray-700 focus:border-black focus:outline-none"
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-50 py-8 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-5xl mx-auto">
+        <Header
+          language={language}
+          onLanguageChange={setLanguage}
+          chatId={chatId}
+          onChatIdChange={setChatId}
+        />
+        <UploadSection
+          isLoading={isLoading}
+          onFileUpload={handleFileUpload}
+          error={error}
+        />
+        {isSending && (
+          <div
+            className="flex items-center justify-center mt-4 text-sm text-blue-600 w-full max-w-5xl mx-auto"
+            role="status"
+            aria-live="polite"
+          >
+            <svg
+              className="motion-safe:animate-pulse mr-2 h-4 w-4 text-blue-600"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"
               />
-              <p className="mt-2 text-xs text-neutral-500">
-                If provided, the summary is sent automatically after generation.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="bg-white border border-dashed border-neutral-300 p-6 mb-8  ">
-          <div className="flex flex-col items-center">
-            <div className="w-fit max-w-md mb-4 align-center ml-15">
-              <label className="block text-sm font-medium text-gray-600 mb-3 ">
-                Upload an image to extract text
-              </label>
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="image/*"
-                onChange={handleFileUpload}
-                disabled={isLoading}
-                className="block w-full text-sm text-gray-500
-                  file:mr-4 file:py-2 file:px-4
-                  file:rounded-md file:border-0
-                  file:text-sm file:font-semibold
-                  file:bg-blue-600 file:text-white
-                  hover:file:bg-blue-700
-                  disabled:opacity-50"
-              />
-            </div>
-
-            {isLoading && (
-              <div className="flex items-center justify-center mt-4">
-                <svg
-                  className="animate-spin -ml-1 mr-3 h-5 w-5 text-blue-600"
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                >
-                  <circle
-                    className="opacity-25"
-                    cx="12"
-                    cy="12"
-                    r="10"
-                    stroke="currentColor"
-                    strokeWidth="4"
-                  ></circle>
-                  <path
-                    className="opacity-75"
-                    fill="currentColor"
-                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                  ></path>
-                </svg>
-                Processing image...
-              </div>
-            )}
-            {isSending && (
-              <div className="flex items-center justify-center mt-4 text-sm text-neutral-500">
-                Sending summary to Telegram...
-              </div>
-            )}
-
-            {error && (
-              <div className="mt-4 p-4 bg-red-50 text-red-700 rounded-none max-w-md">
-                {error}
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Display summary */}
-        {summary && (
-          <div className="bg-white rounded-none border border-dashed border-neutral-300 p-6 mb-8">
-            <div className="flex justify-between items-center mb-4">
-              <h2 className="text-2xl font-bold text-gray-900">Summary</h2>
-              <button
-                ref={speechButtonRef}
-                onClick={handleSpeakSummary}
-                disabled={isSpeaking}
-                className={`px-4 py-2 rounded-lg font-medium ${
-                  isSpeaking
-                    ? "bg-gray-300 text-gray-500 cursor-not-allowed"
-                    : "bg-black text-white"
-                }`}
-              >
-                {isSpeaking ? (
-                  <span className="flex items-center">
-                    <svg
-                      className="animate-spin -ml-1 mr-2 h-4 w-4 text-white"
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                    >
-                      <circle
-                        className="opacity-25"
-                        cx="12"
-                        cy="12"
-                        r="10"
-                        stroke="currentColor"
-                        strokeWidth="4"
-                      ></circle>
-                      <path
-                        className="opacity-75"
-                        fill="currentColor"
-                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                      ></path>
-                    </svg>
-                    Speaking...
-                  </span>
-                ) : (
-                  <span className="flex items-center">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      className="h-5 w-5 mr-1"
-                      viewBox="0 0 20 20"
-                      fill="currentColor"
-                    >
-                      <path
-                        fillRule="evenodd"
-                        d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 10a5.984 5.984 0 01-1.757 4.243 1 1 0 01-1.415-1.415A3.984 3.984 0 0013 10a3.983 3.983 0 00-1.172-2.828 1 1 0 010-1.415z"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                    Speak Summary
-                  </span>
-                )}
-              </button>
-            </div>
-            <div className="prose prose-blue max-w-none">
-              <div className="whitespace-pre-wrap text-gray-700">{summary}</div>
-            </div>
+            </svg>
+            Sending to your Telegram…
           </div>
         )}
+        <ResultDisplay
+          summary={summary}
+          isSpeaking={isSpeaking}
+          onSpeakSummary={handleSpeakSummary}
+        />
+        <FeaturesSection />
+        <Footer />
       </div>
     </div>
   );

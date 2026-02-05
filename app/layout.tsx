@@ -13,8 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Prescription Analyzer",
-  description: "",
+  title: "BloodReportParser - AI-Powered Blood report Analysis",
+  description:
+    "Transform complex report into simple, understandable instructions with AI-powered analysis",
 };
 
 export default function RootLayout({

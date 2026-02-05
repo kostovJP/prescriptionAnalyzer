@@ -1,0 +1,114 @@
+{
+  "timestamp": "2026-02-05T14:41:09.704Z",
+  "original_summary": "Hemoglobin (Hb): 12.5 g/dL [Low; reference 13.0–17.0]\nRBC count: 5.2 million/cumm [Normal]\nPacked Cell Volume (PCV): 57.5% [High; reference 40–50%]\nMean Corpuscular Volume (MCV): 87.75 fL [Normal]\nMCH: 27.2 pg [Normal]\nMCHC: 32.8 g/dL [Normal]\nRDW: 13.6% [Normal]\nWhite Blood Cell count (WBC): 9000 /cumm [Normal]\nNeutrophils: 60% [Normal]\nLymphocytes: 31% [Normal]\nEosinophils: 1% [Normal]\nMonocytes: 7% [Normal]\nBasophils: 1% [Normal]\nAbsolute neutrophils: 6000 /cumm [Normal]\nAbsolute lymphocytes: 3100 /cumm [Normal]\nAbsolute eosinophils: 100 /cumm [Normal]\nAbsolute monocytes: 700 /cumm [Normal]\nAbsolute basophils: 100 /cumm [Normal]\nPlatelet count: 320,000 /cumm [Normal]\n\nThis blood test shows a small amount of anemia because the hemoglobin is a bit low. The other numbers, including white cells and platelets, look normal. The packed cell volume being higher than normal is unusual given the low hemoglobin, and your doctor may want to check this again or discuss possible causes like hydration status or a testing variance.\n\n(conclusion) Your CBC mostly looks good. Hemoglobin is slightly low, which means mild anemia. All other counts are normal. The high packed cell volume is unusual and should be reviewed by your doctor for a clear answer.",
+  "analysis": {
+    "summary": "Hemoglobin (Hb): 12.5 g/dL [Low; reference 13.0–17.0]\nRBC count: 5.2 million/cumm [Normal]\nPacked Cell Volume (PCV): 57.5% [High; reference 40–50%]\nMean Corpuscular Volume (MCV): 87.75 fL [Normal]\nMCH: 27.2 pg [Normal]\nMCHC: 32.8 g/dL [Normal]\nRDW: 13.6% [Normal]\nWhite Blood Cell count (WBC): 9000 /cumm [Normal]\nNeutrophils: 60% [Normal]\nLymphocytes: 31% [Normal]\nEosinophils: 1% [Normal]\nMonocytes: 7% [Normal]\nBasophils: 1% [Normal]\nAbsolute neutrophils: 6000 /cumm [Normal]\nAbsolute lymphocytes:...",
+    "sections": [],
+    "values": [
+      {
+        "test_name": "reference",
+        "value": 13,
+        "unit": "",
+        "status": "normal"
+      },
+      {
+        "test_name": "RBC count",
+        "value": 5.2,
+        "unit": "million/cumm",
+        "status": "normal"
+      },
+      {
+        "test_name": "reference",
+        "value": 40,
+        "unit": "",
+        "status": "normal"
+      },
+      {
+        "test_name": "MCH",
+        "value": 27.2,
+        "unit": "pg",
+        "status": "normal"
+      },
+      {
+        "test_name": "MCHC",
+        "value": 32.8,
+        "unit": "g/dL",
+        "status": "normal"
+      },
+      {
+        "test_name": "RDW",
+        "value": 13.6,
+        "unit": "",
+        "status": "normal"
+      },
+      {
+        "test_name": "Neutrophils",
+        "value": 60,
+        "unit": "",
+        "status": "normal"
+      },
+      {
+        "test_name": "Lymphocytes",
+        "value": 31,
+        "unit": "",
+        "status": "normal"
+      },
+      {
+        "test_name": "Eosinophils",
+        "value": 1,
+        "unit": "",
+        "status": "normal"
+      },
+      {
+        "test_name": "Monocytes",
+        "value": 7,
+        "unit": "",
+        "status": "normal"
+      },
+      {
+        "test_name": "Basophils",
+        "value": 1,
+        "unit": "",
+        "status": "normal"
+      },
+      {
+        "test_name": "Absolute neutrophils",
+        "value": 6000,
+        "unit": "/cumm",
+        "status": "normal"
+      },
+      {
+        "test_name": "Absolute lymphocytes",
+        "value": 3100,
+        "unit": "/cumm",
+        "status": "normal"
+      },
+      {
+        "test_name": "Absolute eosinophils",
+        "value": 100,
+        "unit": "/cumm",
+        "status": "normal"
+      },
+      {
+        "test_name": "Absolute monocytes",
+        "value": 700,
+        "unit": "/cumm",
+        "status": "normal"
+      },
+      {
+        "test_name": "Absolute basophils",
+        "value": 100,
+        "unit": "/cumm",
+        "status": "normal"
+      },
+      {
+        "test_name": "Platelet count",
+        "value": 320,
+        "unit": "",
+        "status": "normal"
+      }
+    ],
+    "conclusion": "",
+    "recommendations": []
+  }
+}
