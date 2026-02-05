@@ -109,26 +109,12 @@ export default function Home() {
       // Generate structured JSON response based on the summary
       const enhancedResponse = await puterSDK.ai.chat(
         `Based on this blood report summary: "${summaryText}", please provide a structured JSON response with the following fields:
- You are an AI medical data extraction system.
 
-Your task is to analyze blood test reports from Indian diagnostic laboratories.
-Reports may be in PDF, image, or unstructured text format and may vary in layout, language, and structure.
-
-You must:
-
-1. Identify and extract important medical parameters.
-2. Handle variations in naming, tables, and formatting.
-3. Normalize all values into a clean structured format.
-4. Never invent data.
-5. If a value is missing or unreadable, return null.
-
+MUST:
+ Never invent data.
+ If a value is missing or unreadable, return null.
 You MUST always return valid JSON in the exact format below.
-Do NOT add explanations, markdown, or extra text.
-Do NOT change keys.
-Do NOT omit any fields.
-
 Return only JSON.
-
 JSON FORMAT:
 
 {
