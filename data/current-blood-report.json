@@ -4,33 +4,33 @@
     "age": 21,
     "gender": "Male",
     "patient_id": "PID. 555",
-    "report_date": "02 Dec, 2X",
+    "report_date": "02 Dec 202X 04:35 PM",
     "lab_name": "DRLOGY PATHOLOGY LAB"
   },
   "test_results": {
     "hemoglobin": {
       "value": 12.5,
       "unit": "g/dL",
-      "reference_range": "13.0-17.0 g/dL",
+      "reference_range": "13.0 - 17.0",
       "status": "Low"
     },
     "total_wbc": {
       "value": 9000,
       "unit": "cells/cumm",
-      "reference_range": "4000-11000 cumm",
+      "reference_range": "4000 - 11000",
       "status": "Normal"
     },
     "platelets": {
       "value": 320000,
       "unit": "cells/cumm",
-      "reference_range": "150000-410000 cumm",
-      "status": "Within normal"
+      "reference_range": "150000 - 410000",
+      "status": "Normal"
     },
     "rbc_count": {
       "value": 5.2,
       "unit": "million/cumm",
-      "reference_range": "4.5-5.5 mill/cumm",
-      "status": "Within normal"
+      "reference_range": "4.5 - 5.5",
+      "status": "Normal"
     },
     "blood_sugar_fasting": {
       "value": null,
@@ -81,7 +81,10 @@
       "status": null
     }
   },
-  "abnormal_flags": ["Hemoglobin low", "PCV high"],
-  "overall_summary": "Most values are normal. Hemoglobin is low and PCV is high, which may indicate a small mismatch in this report. Platelets and white cells are  limits. If you have symptoms, talk with your doctor for a full check.",
-  "confidence_level": "Medium"
+  "abnormal_flags": [
+    "Low Hemoglobin",
+    "High PCV (hematocrit)"
+  ],
+  "overall_summary": "The blood picture is mostly normal. There is a mild low hemoglobin and a high hematocrit (PCV). Other values look normal and there is no sign of infection.",
+  "confidence_level": "High"
 }

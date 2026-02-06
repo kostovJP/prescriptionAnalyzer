@@ -115,6 +115,14 @@ MUST:
  If a value is missing or unreadable, return null.
 You MUST always return valid JSON in the exact format below.
 Return only JSON.
+
+STATUS RULES:(strictly follow these rules for the "status" field of each test result)
+- "Low" if below reference range
+- "Normal" if within range
+- "High" if above range
+- null if cannot be determined
+
+
 JSON FORMAT:
 
 {
@@ -220,11 +228,7 @@ JSON FORMAT:
   "confidence_level": null
 }
 
-STATUS RULES:
-- "Low" if below reference range
-- "Normal" if within range
-- "High" if above range
-- null if cannot be determined
+
 
 CONFIDENCE LEVEL:
 - "High" = Clear readable report
