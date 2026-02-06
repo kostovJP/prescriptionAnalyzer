@@ -9,7 +9,7 @@ export default function FeaturesSection() {
         Key Features
       </h2>
       <div
-        className="bg-white p-6 rounded-2xl shadow border border-gray-200"
+        className="bg-white p-6  shadow border border-dashed border-neutral-300"
         role="article"
       >
         <div
@@ -40,7 +40,7 @@ export default function FeaturesSection() {
         </p>
       </div>
       <div
-        className="bg-white p-6 rounded-2xl shadow border border-gray-200"
+        className="bg-white p-6  shadow border border-dashed border-neutral-300"
         role="article"
       >
         <div
@@ -71,7 +71,7 @@ export default function FeaturesSection() {
         </p>
       </div>
       <div
-        className="bg-white p-6 rounded-2xl shadow border border-gray-200"
+        className="bg-white p-6  shadow border border-dashed border-neutral-300"
         role="article"
       >
         <div

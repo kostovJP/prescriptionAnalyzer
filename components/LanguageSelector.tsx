@@ -53,7 +53,7 @@ export function LanguageSelector({ onLanguageChange }: LanguageSelectorProps) {
           showTrigger={true}
           showClear={false}
           aria-label="Select language for blood report analysis"
-          className="px-4 py-2 mt-2 border border-gray-300 rounded-lg text-sm text-gray-700 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:outline-none transition focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
+          className="px-4 py-2 mt-2 border border-dashed border-neutral-300  text-sm text-gray-700 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:outline-none transition focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
         />
         <ComboboxContent>
           <ComboboxList>

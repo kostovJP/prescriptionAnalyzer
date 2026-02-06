@@ -95,7 +95,7 @@ export default function ResultDisplay({
           per="line"
           as="p"
           preset="blur"
-          className="whitespace-pre-wrap text-gray-700 text-lg leading-relaxed"
+          className="whitespace-pre-wrap text-gray-600 text-lg leading-relaxed"
           aria-label="Blood report analysis content"
         >
           {summary}

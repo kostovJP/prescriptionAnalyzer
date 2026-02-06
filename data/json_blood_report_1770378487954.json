@@ -1,0 +1,90 @@
+{
+  "patient_info": {
+    "name": null,
+    "age": null,
+    "gender": null,
+    "patient_id": null,
+    "report_date": null,
+    "lab_name": null
+  },
+  "test_results": {
+    "hemoglobin": {
+      "value": 12.5,
+      "unit": "g/dL",
+      "reference_range": null,
+      "status": "Low"
+    },
+    "total_wbc": {
+      "value": 9000,
+      "unit": "cells/cumm",
+      "reference_range": null,
+      "status": "Normal"
+    },
+    "platelets": {
+      "value": 320000,
+      "unit": "cells/cumm",
+      "reference_range": null,
+      "status": "Normal"
+    },
+    "rbc_count": {
+      "value": 5.2,
+      "unit": "million/cumm",
+      "reference_range": null,
+      "status": "Normal"
+    },
+    "blood_sugar_fasting": {
+      "value": null,
+      "unit": "mg/dL",
+      "reference_range": null,
+      "status": null
+    },
+    "blood_sugar_pp": {
+      "value": null,
+      "unit": "mg/dL",
+      "reference_range": null,
+      "status": null
+    },
+    "cholesterol_total": {
+      "value": null,
+      "unit": "mg/dL",
+      "reference_range": null,
+      "status": null
+    },
+    "hdl": {
+      "value": null,
+      "unit": "mg/dL",
+      "reference_range": null,
+      "status": null
+    },
+    "ldl": {
+      "value": null,
+      "unit": "mg/dL",
+      "reference_range": null,
+      "status": null
+    },
+    "triglycerides": {
+      "value": null,
+      "unit": "mg/dL",
+      "reference_range": null,
+      "status": null
+    },
+    "creatinine": {
+      "value": null,
+      "unit": "mg/dL",
+      "reference_range": null,
+      "status": null
+    },
+    "urea": {
+      "value": null,
+      "unit": "mg/dL",
+      "reference_range": null,
+      "status": null
+    }
+  },
+  "abnormal_flags": [
+    "Mild anemia suspected due to low hemoglobin (Hb 12.5 g/dL).",
+    "Elevated hematocrit (PCV 57.5%) not typical with the Hb level; may warrant re-evaluation."
+  ],
+  "overall_summary": "Most values are normal. Hemoglobin is mildly low, which can indicate mild anemia. Hematocrit (PCV) is higher than usual and does not clearly align with the Hb level, so your doctor may review to ensure all results are consistent. If you have symptoms such as fatigue, dizziness, pallor, shortness of breath, or weakness, discuss with your doctor. There is no urgent abnormality suggested by these numbers.",
+  "confidence_level": "High"
+}

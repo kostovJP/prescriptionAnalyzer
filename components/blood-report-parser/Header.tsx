@@ -57,7 +57,7 @@ export default function Header({
               value={chatId}
               onChange={(e) => onChatIdChange(e.target.value)}
               placeholder="Enter Chat ID…"
-              className="block w-full border border-dashed border-gray-300 rounded-lg px-15.5 sm:px-4 py-1.5 mb-1.5 text-sm text-gray-700 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:outline-none transition focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
+              className="block w-full border border-dashed border-neutral-300  px-15.5 sm:px-4 py-1.5 mb-1.5 text-sm text-gray-700 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:outline-none transition focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
               aria-describedby="chatIdHelp"
               autoComplete="off"
               name="chatId"
