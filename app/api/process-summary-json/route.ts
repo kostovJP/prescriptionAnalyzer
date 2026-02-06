@@ -13,9 +13,8 @@ export async function POST(request: NextRequest) {
     // Create the data directory path
     const dataDir = path.join(process.cwd(), "data");
 
-    // Create filename based on type
-    const fileExtension = fileType === "json" ? ".json" : ".txt";
-    const fileName = `${fileType}_blood_report_${Date.now()}${fileExtension}`;
+    // Create a fixed filename for JSON data
+    const fileName = "current-blood-report.json";
     const filePath = path.join(dataDir, fileName);
 
     // Create file content based on type

@@ -1,0 +1,60 @@
+# Blood Report Parser - Architecture & Features
+
+## Project Overview
+AI-powered blood report analysis tool that converts medical reports into easy-to-understand explanations using advanced AI technology.
+
+## Core Features
+- **Image Upload**: Users can upload blood report images (JPG/PNG) for analysis
+- **AI-Powered OCR**: Extracts text from images using PuterSDK's img2txt capability
+- **Medical Analysis**: Interprets complex blood test values and provides human-readable explanations
+- **Multi-language Support**: Provides analysis in user's preferred language
+- **Speech Output**: Converts analysis to speech using ElevenLabs TTS
+- **Telegram Integration**: Sends analysis results to Telegram chat via bot
+- **Structured Data Output**: Generates structured JSON with patient info and test results
+- **Abnormality Detection**: Flags abnormal test values and highlights concerns
+
+## Technical Architecture
+
+### Frontend
+- **Framework**: Next.js 16 with React 19
+- **UI Components**: Custom components with Tailwind CSS styling
+- **State Management**: React hooks (useState, useEffect, useCallback)
+- **Accessibility**: Full ARIA support and keyboard navigation
+
+### Backend
+- **API Routes**: Next.js API routes for server-side operations
+- **OCR Processing**: PuterSDK ai.img2txt for text extraction
+- **AI Analysis**: PuterSDK ai.chat for medical report interpretation
+- **File Storage**: Local storage of processed JSON data
+- **Telegram API**: Integration with Telegram Bot API for notifications
+
+### Data Flow
+1. User uploads blood report image
+2. Image is processed via PuterSDK img2txt to extract text
+3. AI analyzes the extracted text and generates human-readable summary
+4. Structured JSON is created with patient info and test results
+5. Results are displayed to user and optionally sent to Telegram
+6. Audio version can be played using ElevenLabs TTS
+
+### Key Technologies
+- **Frontend**: React 19, Next.js 16, TypeScript
+- **Styling**: Tailwind CSS
+- **AI Services**: PuterSDK (img2txt, chat, txt2speech)
+- **API**: REST APIs with Next.js API routes
+- **Storage**: Local JSON file storage
+- **Integration**: Telegram Bot API
+- **Libraries**: Recharts (for visualizations), Lucide React (icons)
+
+## Security & Validation
+- Input validation for file types and sizes
+- Telegram chat ID format validation
+- Text sanitization to prevent injection attacks
+- Environment variable protection for sensitive tokens
+
+## File Structure
+- `/app`: Next.js app router pages
+- `/app/api`: API routes for backend services
+- `/components`: Reusable UI components
+- `/data`: Local storage for processed reports
+- `/lib`: Utility functions and services
+- `/types`: TypeScript type definitions

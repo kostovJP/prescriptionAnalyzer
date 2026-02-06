@@ -18,7 +18,7 @@ export default function ResultDisplay({
 
   return (
     <section
-      className="bg-white rounded-2xl shadow-lg border border-gray-200 p-8 mb-10 transition-all duration-300"
+      className="bg-white  shadow-lg border border-dashed border-neutral-300 p-8 mb-10 transition-all duration-300"
       role="region"
       aria-labelledby="analysis-title"
     >

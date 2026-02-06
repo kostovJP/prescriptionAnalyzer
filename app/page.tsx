@@ -351,14 +351,60 @@ Make sure to return only valid JSON, nothing else.`,
         const extractedText = await puterSDK.ai.img2txt(file);
 
         // Generate a summary of the extracted text
-        const summaryResponse = await puterSDK.ai.chat(
-          `Output should be in ${languageRef.current}, The user is a senior citizen who is having a hard time understanding the blood report.Dont forget to give a (conclusion) 
-          at last of the analysis in normal human word Explain it in a very simple, short manner like a caring guardian teaching their grandchild please make it sound sweet like a human 
-          and dont use ai generated style texts and sentences . Use simple words, speak as if you're a loving family member explaining blood test results to someone you care about deeply.
-         Only provide information if the extracted text appears to be from a medical blood report. If it's not a valid blood report, respond with "This is not a valid blood report" 
-         also dont say anything outside the blood report dont even ask the user anything because youre now giving answers for a user application (dont write beginning and ending at all like for eg : Sweet and simple, here's what your paper says, in easy words:
-       and If anything on the list is unclear, please show this to your doctor or lab technician so they can confirm the exact values, dont use any dash type symbol stick to normal human wordings. ): ${extractedText}`,
-        );
+        const summaryResponse = await puterSDK.ai.chat(`
+Respond in ${languageRef.current}.
+
+You are explaining a blood report to a senior citizen in a very simple, kind, and caring way, like a loving family member. 
+Use short sentences, easy words, and a warm human tone. 
+Do not sound robotic or AI-generated.
+
+Only answer if the text is a real medical blood report.
+If it is not, reply exactly:
+"This is not a valid blood report"
+
+Do not ask questions.
+Do not add greetings or endings.
+Do not go outside the report.
+
+At the end, give a short, sweet conclusion in normal human words.
+
+Your response must clearly include these details if available.
+If any item is missing, unclear, or not present, write null.
+
+Patient details:
+Name
+Age
+Gender
+Patient ID
+Report date
+Lab name
+
+Test results (with value, unit, reference range, and status if mentioned):
+Hemoglobin (g/dL)
+Total WBC (cells/cumm)
+Platelets (cells/cumm)
+RBC count (million/cumm)
+Fasting blood sugar (mg/dL)
+Post-meal blood sugar (mg/dL)
+Total cholesterol (mg/dL)
+HDL (mg/dL)
+LDL (mg/dL)
+Triglycerides (mg/dL)
+Creatinine (mg/dL)
+Urea (mg/dL)
+
+Also include:
+Any abnormal findings (or null)
+Overall health summary
+Confidence level of the report interpretation
+
+If any of the above information is not found, write null.
+
+Explain everything gently and simply.
+
+Text to analyze:
+${extractedText}
+`);
 
         // Extract the summary from the response
         const extractText = (response: any) => {
