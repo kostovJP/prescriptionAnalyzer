@@ -1,0 +1,91 @@
+{
+  "patient_info": {
+    "name": "Saubhik Bhaumik",
+    "age": 27,
+    "gender": "Male",
+    "patient_id": "1001",
+    "report_date": "17/10/2024",
+    "lab_name": "Labsmart"
+  },
+  "test_results": {
+    "hemoglobin": {
+      "value": 15,
+      "unit": "g/dL",
+      "reference_range": "13-17",
+      "status": "Normal"
+    },
+    "total_wbc": {
+      "value": 5100,
+      "unit": "cells/cumm",
+      "reference_range": "4800-10800",
+      "status": "Normal"
+    },
+    "platelets": {
+      "value": 350000,
+      "unit": "cells/cumm",
+      "reference_range": "150000-410000",
+      "status": "Normal"
+    },
+    "rbc_count": {
+      "value": 5,
+      "unit": "million/cumm",
+      "reference_range": "4.5-5.5",
+      "status": "Normal"
+    },
+    "blood_sugar_fasting": {
+      "value": null,
+      "unit": "mg/dL",
+      "reference_range": null,
+      "status": null
+    },
+    "blood_sugar_pp": {
+      "value": null,
+      "unit": "mg/dL",
+      "reference_range": null,
+      "status": null
+    },
+    "cholesterol_total": {
+      "value": null,
+      "unit": "mg/dL",
+      "reference_range": null,
+      "status": null
+    },
+    "hdl": {
+      "value": null,
+      "unit": "mg/dL",
+      "reference_range": null,
+      "status": null
+    },
+    "ldl": {
+      "value": null,
+      "unit": "mg/dL",
+      "reference_range": null,
+      "status": null
+    },
+    "triglycerides": {
+      "value": null,
+      "unit": "mg/dL",
+      "reference_range": null,
+      "status": null
+    },
+    "creatinine": {
+      "value": null,
+      "unit": "mg/dL",
+      "reference_range": null,
+      "status": null
+    },
+    "urea": {
+      "value": null,
+      "unit": "mg/dL",
+      "reference_range": null,
+      "status": null
+    }
+  },
+  "abnormal_flags": [
+    "Lymphocytes low: 18% (reference 20-40%)",
+    "Monocytes low: 1% (reference 2-10%)",
+    "MCHC high: 35.7% (reference 31.5-34.5%)"
+  ],
+  "overall_summary": "CBC is largely normal. Most values fall within reference ranges. Minor deviations include low lymphocytes and monocytes, and a slightly elevated MCHC. Correlate with clinical signs and consider rechecking if symptoms persist.",
+  "confidence_level": "Moderate"
+}

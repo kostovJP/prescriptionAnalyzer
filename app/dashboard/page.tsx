@@ -168,14 +168,14 @@ export default function DashboardPage() {
   // Prepare data for health status distribution (normal vs abnormal)
   const healthStatusDistributionData = [
     {
-      name: "Normal Results",
+      name: "Normal Results: ",
       value: Object.values(data.test_results).filter(
         (result) => result.status?.toLowerCase() === "normal",
       ).length,
       fill: "#22c55e", // green
     },
     {
-      name: "Abnormal Results",
+      name: "Abnormal Results:",
       value: Object.values(data.test_results).filter(
         (result) =>
           result.status?.toLowerCase() !== "normal" && result.status !== null,
