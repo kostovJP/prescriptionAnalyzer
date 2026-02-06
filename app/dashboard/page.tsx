@@ -201,13 +201,55 @@ export default function DashboardPage() {
   return (
     <div className="container mx-auto p-4 bg-white min-h-screen">
       {/* Header Section */}
-      <header className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-800">
-          Diagnostic Laboratory Dashboard
-        </h1>
-        <p className="text-gray-600 mt-2">
-          Comprehensive Blood Report Analysis
-        </p>
+      <header className="mb-8 flex items-start justify-between">
+        <div>
+          <h1 className="text-3xl font-bold text-gray-800">
+            Diagnostic Laboratory Dashboard
+          </h1>
+          <p className="text-gray-600 mt-2">
+            Comprehensive Blood Report Analysis
+          </p>
+        </div>
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => {
+            // Create a JSON blob from the current blood report data
+            const dataStr = JSON.stringify(data, null, 2);
+            const dataUri =
+              "data:application/json;charset=utf-8," +
+              encodeURIComponent(dataStr);
+
+            // Create a temporary link element
+            const exportFileDefaultName = `blood-report-${data?.patient_info.patient_id || "unknown"}.json`;
+            const linkElement = document.createElement("a");
+            linkElement.setAttribute("href", dataUri);
+            linkElement.setAttribute("download", exportFileDefaultName);
+            linkElement.style.display = "none";
+            document.body.appendChild(linkElement);
+            linkElement.click();
+            document.body.removeChild(linkElement);
+          }}
+          className="flex items-center gap-2"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="lucide lucide-download"
+          >
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" x2="12" y1="15" y2="3" />
+          </svg>
+          Download Report
+        </Button>
       </header>
 
       {/* Patient Information Card */}
