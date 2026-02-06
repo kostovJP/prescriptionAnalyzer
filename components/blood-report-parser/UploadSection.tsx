@@ -63,11 +63,11 @@ export default function UploadSection({
             <input
               ref={fileInputRef}
               type="file"
-              accept="image/*"
+              accept="image/*, application/pdf"
               onChange={onFileUpload}
               disabled={isLoading}
               className="hidden"
-              aria-label="Upload blood report image"
+              aria-label="Upload blood report image/pdf"
               name="blood-report-upload"
             />
             <button
@@ -148,7 +148,7 @@ export default function UploadSection({
               <div>{error}</div>
             </div>
             <div className="mt-2 text-sm text-red-600">
-              <p>Please check the file format and try again.</p>
+              <p>Please upload a supported image or PDF file and try again.</p>
             </div>
           </div>
         )}

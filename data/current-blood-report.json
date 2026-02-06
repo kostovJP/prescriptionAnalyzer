@@ -1,36 +1,36 @@
 {
   "patient_info": {
-    "name": "Saubhik Bhaumik",
-    "age": 27,
+    "name": "KAUSTAV JYOTI PHUKAN",
+    "age": 21,
     "gender": "Male",
-    "patient_id": "1001",
-    "report_date": "17/10/2024",
-    "lab_name": "Labsmart"
+    "patient_id": "177428 / 2512290147",
+    "report_date": "29-Dec-2025",
+    "lab_name": "ULTRACARE"
   },
   "test_results": {
     "hemoglobin": {
-      "value": 15,
+      "value": 14.9,
       "unit": "g/dL",
-      "reference_range": "13-17",
+      "reference_range": "13.0 - 16.0 g/dL",
       "status": "Normal"
     },
     "total_wbc": {
-      "value": 5100,
+      "value": 5270,
       "unit": "cells/cumm",
-      "reference_range": "4800-10800",
+      "reference_range": "4000 - 11000 cells/cumm",
       "status": "Normal"
     },
     "platelets": {
-      "value": 350000,
+      "value": null,
       "unit": "cells/cumm",
-      "reference_range": "150000-410000",
-      "status": "Normal"
+      "reference_range": null,
+      "status": null
     },
     "rbc_count": {
-      "value": 5,
+      "value": null,
       "unit": "million/cumm",
-      "reference_range": "4.5-5.5",
-      "status": "Normal"
+      "reference_range": null,
+      "status": null
     },
     "blood_sugar_fasting": {
       "value": null,
@@ -45,28 +45,28 @@
       "status": null
     },
     "cholesterol_total": {
-      "value": null,
+      "value": 156,
       "unit": "mg/dL",
-      "reference_range": null,
-      "status": null
+      "reference_range": "Desirable < 200 mg/dL",
+      "status": "Normal"
     },
     "hdl": {
-      "value": null,
+      "value": 35.5,
       "unit": "mg/dL",
-      "reference_range": null,
-      "status": null
+      "reference_range": "35.3 - 79.5 mg/dL",
+      "status": "Low"
     },
     "ldl": {
-      "value": null,
+      "value": 89,
       "unit": "mg/dL",
-      "reference_range": null,
-      "status": null
+      "reference_range": "< 100 mg/dL",
+      "status": "Normal"
     },
     "triglycerides": {
-      "value": null,
+      "value": 159,
       "unit": "mg/dL",
-      "reference_range": null,
-      "status": null
+      "reference_range": "Normal < 161 mg/dL",
+      "status": "Normal"
     },
     "creatinine": {
       "value": null,
@@ -82,10 +82,11 @@
     }
   },
   "abnormal_flags": [
-    "Lymphocytes low: 18% (reference 20-40%)",
-    "Monocytes low: 1% (reference 2-10%)",
-    "MCHC high: 35.7% (reference 31.5-34.5%)"
+    "Uric acid low",
+    "HDL cholesterol low",
+    "AST mildly elevated",
+    "ALT mildly elevated"
   ],
-  "overall_summary": "CBC is largely normal. Most values fall within reference ranges. Minor deviations include low lymphocytes and monocytes, and a slightly elevated MCHC. Correlate with clinical signs and consider rechecking if symptoms persist.",
-  "confidence_level": "Moderate"
+  "overall_summary": "Mostly normal results with mild liver enzyme elevations and low HDL; random glucose in a good range; thyroid function normal; kidney test data not listed in this report.",
+  "confidence_level": "High"
 }

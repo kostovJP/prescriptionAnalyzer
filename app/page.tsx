@@ -6,6 +6,7 @@ import UploadSection from "@/components/blood-report-parser/UploadSection";
 import ResultDisplay from "@/components/blood-report-parser/ResultDisplay";
 import FeaturesSection from "@/components/blood-report-parser/FeaturesSection";
 import Footer from "@/components/blood-report-parser/Footer";
+import { pdfToImg } from "pdftoimg-js/browser";
 
 // Define TypeScript interfaces
 interface ApiResponse {
@@ -13,6 +14,14 @@ interface ApiResponse {
     content?: string | any[];
   };
 }
+
+const loadPdfWorker = async () => {
+  if (typeof window === "undefined") return;
+
+  const pdfjsLib = await import("pdfjs-dist/legacy/build/pdf.mjs");
+
+  pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.js`;
+};
 
 export default function Home() {
   const [description, setDescription] = useState<string | null>(null);
@@ -317,8 +326,15 @@ Make sure to return only valid JSON, nothing else.`,
       if (!file) return;
 
       // Validate file type
-      if (!file.type.startsWith("image/")) {
-        setError("Please upload an image file (JPG, PNG, etc.)");
+      const isImage = file.type.startsWith("image/");
+      //const isPDF = file.type === "application/pdf";
+
+      const isPDF =
+        file.type === "application/pdf" ||
+        file.name.toLowerCase().endsWith(".pdf");
+
+      if (!isImage && !isPDF) {
+        setError("Please upload an image or PDF file");
         return;
       }
 
@@ -352,7 +368,42 @@ Make sure to return only valid JSON, nothing else.`,
         const puterSDK = await waitForPuterSDK();
 
         // Extract text from image using img2txt
-        const extractedText = await puterSDK.ai.img2txt(file);
+        let extractedText = "";
+
+        if (file.type === "application/pdf") {
+          // --- PDF FLOW ---
+          await loadPdfWorker();
+          const buffer = await file.arrayBuffer();
+          const pdfData = new Uint8Array(buffer);
+
+          const images = await pdfToImg(pdfData, { scale: 2 });
+
+          if (images.length > 10) {
+            throw new Error(
+              "PDF too large. Please upload a PDF with 10 pages or fewer.",
+            );
+          }
+
+          for (let i = 0; i < images.length; i++) {
+            const img = images[i];
+
+            const dataUrl =
+              typeof img === "string"
+                ? img
+                : await new Promise<string>((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve(reader.result as string);
+                    reader.onerror = reject;
+                    reader.readAsDataURL(img);
+                  });
+
+            const pageText = await puterSDK.ai.img2txt(dataUrl);
+            extractedText += `\n\n--- Page ${i + 1} ---\n\n${pageText || ""}`;
+          }
+        } else {
+          // --- IMAGE FLOW (UNCHANGED LOGIC) ---
+          extractedText = await puterSDK.ai.img2txt(file);
+        }
 
         // Generate a summary of the extracted text
         const summaryResponse = await puterSDK.ai.chat(`
